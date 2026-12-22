@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sistemul Solar — Atlas Interactiv</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <canvas id="cer" aria-label="Simulare interactivă a Sistemului Solar"></canvas>
+
+  <header class="antet" aria-label="Titlu aplicație">
+    <p class="supratitlu">Observator · Atlas Celest</p>
+    <h1>Sistemul Solar</h1>
+    <div class="meta-linie">
+      <span id="data-simulare" class="telemetrie">Anul 2026</span>
+      <span class="separator" aria-hidden="true">·</span>
+      <span id="stare-urmarire" class="telemetrie">Vedere de ansamblu</span>
+    </div>
+  </header>
+
+  <nav id="bara-planete" class="bara-planete" aria-label="Selectare rapidă corp ceresc"></nav>
+
+  <aside id="fisa" class="fisa ascuns" aria-live="polite" aria-label="Fișă informativă">
+    <div class="fisa-antet">
+      <div class="fisa-titlu-grup">
+        <span id="fisa-tip" class="fisa-tip"></span>
+        <h2 id="fisa-nume"></h2>
+      </div>
+      <button id="btn-inchide" class="btn-icon" type="button" title="Închide (Esc)" aria-label="Închide fișa">×</button>
+    </div>
+    <div id="fisa-banda" class="fisa-banda" aria-hidden="true"></div>
+    <p id="fisa-descriere" class="fisa-descriere"></p>
+    <dl id="fisa-date" class="fisa-grila"></dl>
+    <div class="fisa-curiozitate">
+      <span class="curiozitate-eticheta">Știai că?</span>
+      <p id="fisa-fapt"></p>
+    </div>
+    <div class="fisa-subsol">
+      <span id="fisa-indicatie" class="fisa-indicatie">Urmărire activă · Trage pentru eliberare</span>
+      <span class="tasta">Esc</span>
+    </div>
+  </aside>
+
+  <div class="zona-jos">
+    <section class="panou-control" aria-label="Controale simulare">
+      <button id="btn-pauza" class="btn-principal" type="button" title="Pauză sau pornire (Spațiu)">
+        <span id="icon-pauza" aria-hidden="true">❚❚</span>
+        <span id="text-pauza">Pauză</span>
+      </button>
+
+      <label class="control-viteza" for="slider-viteza">
+        <span class="eticheta-control">Viteză</span>
+        <input id="slider-viteza" type="range" min="0.1" max="8" step="0.1" value="1">
+        <span id="valoare-viteza" class="telemetrie valoare-viteza">1,0×</span>
+      </label>
+
+      <div class="grup-zoom" role="group" aria-label="Control zoom">
+        <button id="btn-zoom-minus" class="btn-secundar btn-mic" type="button" title="Micșorează" aria-label="Micșorează">−</button>
+        <span id="valoare-zoom" class="telemetrie valoare-zoom">100%</span>
+        <button id="btn-zoom-plus" class="btn-secundar btn-mic" type="button" title="Mărește" aria-label="Mărește">+</button>
+      </div>
+
+      <button id="btn-reset" class="btn-secundar" type="button" title="Resetează vederea">Resetează vederea</button>
+    </section>
+
+    <p class="legenda" aria-hidden="true">
+      Trage pentru mișcare · Rotiță pentru zoom · Clic pe planetă · <span class="tasta">Spațiu</span> pauză · <span class="tasta">Esc</span> închide
+    </p>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

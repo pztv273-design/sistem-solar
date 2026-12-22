@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Două sisteme solare</title>
+<meta name="description" content="Două hărți interactive ale Sistemului Solar, construite pornind de la aceeași temă.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,52px);padding:clamp(24px,6vw,88px);background:#070b16;color:#f3ead8;font:18px/1.6 system-ui,sans-serif}
+h1{margin:0 0 12px;font:400 clamp(36px,6vw,72px)/1.08 Georgia,"Noto Serif",serif;text-wrap:balance}
+p{margin:0;max-width:58ch;color:#b4bace}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:1040px}
+a{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;padding:26px;border:1px solid #2b3553;border-radius:14px;background:#0d1426;color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+a:hover,a:focus-visible{border-color:#e9b95c;background:#121b33;outline:none}
+a:focus-visible{outline:2px solid #e9b95c;outline-offset:3px}
+svg{grid-row:span 2;width:76px;height:76px}
+b{font:400 26px/1.25 Georgia,"Noto Serif",serif}
+a span{color:#b4bace;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>Două sisteme solare</h1>
+<p>Doi agenți AI au primit aceeași temă. Fiecare a construit propria hartă a planetelor. Trage cu mouse-ul, dă zoom și apasă pe o planetă ca să afli mai multe despre ea.</p>
+</header>
+<nav aria-label="Alege o hartă">
+<a href="atlasul-solar/"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><circle cx="38" cy="38" r="35" stroke="#33405f"/><circle cx="38" cy="38" r="22" stroke="#33405f"/><circle cx="38" cy="38" r="9" fill="#f0b04a"/><circle cx="60" cy="38" r="4" fill="#5b9bd8"/><circle cx="13" cy="14" r="6" fill="#d9a075"/></svg><b>Atlasul Solar</b><span>Cu Calea Lactee în fundal</span></a>
+<a href="sistemul-solar/"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><ellipse cx="38" cy="38" rx="35" ry="11" stroke="#d8c08a" stroke-width="3" transform="rotate(-18 38 38)"/><circle cx="38" cy="38" r="17" fill="#e3c88f"/><path d="M5 49c10 5 40-4 66-22" stroke="#d8c08a" stroke-width="3"/></svg><b>Sistemul Solar</b><span>Cu butoane de zoom și planetele sus</span></a>
+</nav>
+</body>
+</html>

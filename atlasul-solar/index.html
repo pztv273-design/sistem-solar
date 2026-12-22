@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Atlasul Solar — Sistemul Solar Interactiv</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <canvas id="cosmos" aria-label="Reprezentare interactivă a Sistemului Solar"></canvas>
+
+  <header class="masthead">
+    <div class="masthead-rule" aria-hidden="true"></div>
+    <h1>Atlasul Solar</h1>
+    <p class="subtitle">Sistemul Solar · Vizualizare interactivă</p>
+  </header>
+
+  <div class="hud-date" aria-live="polite">
+    <span class="date-label">EPOCA SIMULATĂ</span>
+    <span id="sim-date" class="date-value">Decembrie 2026</span>
+  </div>
+
+  <div id="controls" class="control-dock" aria-label="Controale simulare">
+    <div class="dock-row dock-main">
+      <button id="btn-pause" class="dock-btn" type="button" aria-label="Pauză sau reluare" aria-pressed="false" title="Pauză / Reluare (Spațiu)">
+        <svg id="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/>
+          <rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/>
+        </svg>
+        <svg id="icon-play" viewBox="0 0 16 16" aria-hidden="true" hidden style="display:none">
+          <path d="M4 2.5 L13 8 L4 13.5 Z"/>
+        </svg>
+        <span id="pause-label">Pauză</span>
+      </button>
+
+      <div class="dock-sep" aria-hidden="true"></div>
+
+      <label class="speed-group" for="speed-slider">
+        <span class="speed-title">Viteză</span>
+        <input id="speed-slider" type="range" min="0.1" max="10" step="0.1" value="1">
+        <span id="speed-value" class="speed-value">1,0×</span>
+      </label>
+
+      <div class="dock-sep" aria-hidden="true"></div>
+
+      <button id="btn-reset" class="dock-btn" type="button" title="Resetează vederea">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M13 8a5 5 0 1 1-1.6-3.66M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Resetează</span>
+      </button>
+    </div>
+
+    <nav id="quick-nav" class="dock-row quick-nav" aria-label="Selectare rapidă corp ceresc"></nav>
+  </div>
+
+  <p class="hint-bar" aria-hidden="true">Trage pentru navigare · Rotiță pentru zoom · Clic pe planetă pentru detalii · Spațiu: pauză · Esc: închide</p>
+
+  <aside id="info-card" class="info-card hidden" aria-label="Informații despre corp ceresc">
+    <div class="card-header">
+      <canvas id="card-preview" width="84" height="84" aria-hidden="true"></canvas>
+      <div class="card-title-group">
+        <span id="card-type" class="card-type"></span>
+        <h2 id="card-name"></h2>
+      </div>
+      <button id="card-close" class="card-close" type="button" aria-label="Închide fișa" title="Închide (Esc)">×</button>
+    </div>
+    <p id="card-desc" class="card-desc"></p>
+    <dl id="card-stats" class="card-stats"></dl>
+    <div class="card-fact">
+      <span class="fact-label">ȘTIAI CĂ</span>
+      <p id="card-fact-text"></p>
+    </div>
+    <div class="card-actions">
+      <span class="card-follow-tag" id="card-follow-tag">Urmărire activă</span>
+      <button id="card-release" class="card-link-btn" type="button">Privire de ansamblu</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
